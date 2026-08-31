@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gibe-Sened Regulatory Sandbox Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Shell Layout -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div class="logo-text">
+                    <h1>Gibe-Sened</h1>
+                    <span>Regulatory Sandbox Portal</span>
+                </div>
+            </div>
+            <div class="header-status-panel">
+                <div class="status-badge status-mint">
+                    <span class="indicator pulse"></span>
+                    <span>MInT Designation: <strong>Active Sandbox</strong></span>
+                </div>
+                <div class="status-badge status-proclamation">
+                    <span>Proc. No. 1396/2025</span>
+                </div>
+                <div class="status-badge status-nbe">
+                    <span class="indicator-green"></span>
+                    <span>NBE Gateway: <strong>Connected</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body Grid -->
+        <div class="app-body">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="app-sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-item active" id="btn-tab-voice" onclick="switchTab('tab-voice')">
+                        <i class="fa-solid fa-microphone"></i>
+                        <span>Voice & Identity</span>
+                    </button>
+                    <button class="nav-item" id="btn-tab-ledger" onclick="switchTab('tab-ledger')">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>Smart Contracts</span>
+                    </button>
+                    <button class="nav-item" id="btn-tab-satellite" onclick="switchTab('tab-satellite')">
+                        <i class="fa-solid fa-satellite"></i>
+                        <span>Satellite Oracle</span>
+                    </button>
+                    <button class="nav-item" id="btn-tab-settlement" onclick="switchTab('tab-settlement')">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Settlement (Telebirr)</span>
+                    </button>
+                    <button class="nav-item" id="btn-tab-proposal" onclick="switchTab('tab-proposal')">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Sandbox Proposal</span>
+                    </button>
+                </nav>
+
+                <div class="sandbox-quick-stats">
+                    <h3>Simulation Control</h3>
+                    <div class="control-box">
+                        <label for="farmer-selector">Select Active Profile:</label>
+                        <select id="farmer-selector" onchange="loadFarmerProfile(this.value)">
+                            <option value="profile-1">Abebe Demeke (Teff - Amhara)</option>
+                            <option value="profile-2">Chala Kebede (Coffee - Oromia)</option>
+                            <option value="profile-3">Mulu Hailu (Wheat - Tigray)</option>
+                        </select>
+                    </div>
+                    <div class="system-alerts-feed">
+                        <div class="alert-feed-title">System Logs</div>
+                        <div class="alert-logs" id="alert-logs">
+                            <div class="log-line">System initialized. Awaiting voice input...</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Interactive Content Panel -->
+            <main class="app-main-content">
+                
+                <!-- TAB 1: Voice & Identity -->
+                <section class="tab-panel active" id="tab-voice">
+                    <div class="panel-header">
+                        <h2>Sened-Voice: Verbal Notary & eKYC Registration</h2>
+                        <p>Simulate voice policy recording, Fayda voice-biometric lookup, and Whisper transcript verification.</p>
+                    </div>
+                    <div class="panel-grid">
+                        <!-- Left Action Card -->
+                        <div class="glass-card panel-left-action">
+                            <h3>1. Audio Statement & Voice Print</h3>
+                            <p class="card-desc">The farmer records their consent in their native language over IVR or the Telebirr Mini-App.</p>
+                            
+                            <div class="voice-simulator-box">
+                                <div class="audio-profile-info">
+                                    <div class="avatar-circle">
+                                        <i class="fa-solid fa-user-check"></i>
+                                    </div>
+                                    <div class="profile-details">
+                                        <h4 id="voice-farmer-name">Abebe Demeke</h4>
+                                        <span id="voice-farmer-region">Amhara Region, East Gojjam</span>
+                                    </div>
+                                </div>
+
+                                <div class="audio-statement-block">
+                                    <div class="audio-language-selector">
+                                        <span class="lang-tag active" id="lang-tag-am">Amharic</span>
+                                        <span class="lang-tag" id="lang-tag-or">Oromifa</span>
+                                    </div>
+                                    <div class="audio-statement-text" id="audio-script-box">
+                                        "እኔ አበበ ደመቀ፣ በምስራቅ ጎጃም 2.5 ሄክታር ማሳ ላይ ለዘራሁት ጤፍ የሰብል መድን ገብቻለሁ። ፊርማዬ ድምፄ ነው።"
+                                    </div>
+                                    <div class="audio-statement-translation" id="audio-translation-box">
+                                        Translation: "I, Abebe Demeke, have purchased crop insurance for my 2.5 hectares of Teff in East Gojjam. My voice is my signature."
+                                    </div>
+                                </div>
+
+                                <div class="audio-visualizer-container">
+                                    <div class="visualizer-bars" id="visualizer-bars">
+                                        <!-- Animated wave bars -->
+                                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                    </div>
+                                </div>
+
+                                <div class="audio-controls">
+                                    <button class="btn btn-primary" id="btn-record-audio" onclick="startVoiceRegistration()">
+                                        <i class="fa-solid fa-microphone-lines"></i> Record Voice Signature
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right API Log Card -->
+                        <div class="glass-card panel-right-logs">
+                            <h3>2. National ID (Fayda) & Whisper Transcriber</h3>
+                            <div class="terminal-box">
+                                <div class="terminal-header">
+                                    <span>eSignet OpenID Connect (OIDC) & AI Logs</span>
+                                    <div class="terminal-dots"><span></span><span></span><span></span></div>
+                                </div>
+                                <div class="terminal-content" id="voice-terminal-logs">
+                                    <div class="log-item default">Waiting for voice signature recording trigger...</div>
+                                </div>
+                            </div>
+
+                            <div class="json-output-box">
+                                <h4>Parsed Contract Intent Object (Whisper Large v3)</h4>
+                                <pre><code class="language-json" id="whisper-json-output">{
+  "status": "AWAITING_INPUT"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: Smart Contracts & Block Explorer -->
+                <section class="tab-panel" id="tab-ledger">
+                    <div class="panel-header">
+                        <h2>Hyperledger Fabric Legal Ledger</h2>
+                        <p>Verify contract immutability. Voice-hashes and parametric triggers are written to a private shared ledger.</p>
+                    </div>
+                    <div class="panel-grid-split">
+                        <!-- Left Block List -->
+                        <div class="glass-card section-blocks">
+                            <h3>Blockchain Block Explorer</h3>
+                            <div class="blockchain-timeline" id="blockchain-timeline">
+                                <!-- Dynamic blocks inserted here -->
+                                <div class="block-card genesis">
+                                    <div class="block-num">Block #0 (Genesis)</div>
+                                    <div class="block-meta">
+                                        <span><i class="fa-regular fa-clock"></i> 2026-02-05 10:00:00</span>
+                                        <span>Tx Count: 1</span>
+                                    </div>
+                                    <div class="block-hash">
+                                        Hash: <code class="hash-code">0000a6e87f3b892a09c2a101fbe54620f4c0a5bcfc99b82877dd9f57912a781d</code>
+                                    </div>
+                                    <div class="block-details">
+                                        Gibe-Sened Sandbox Smart Contract Channel Established.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Chaincode Viewer -->
+                        <div class="glass-card section-chaincode">
+                            <div class="chaincode-header">
+                                <h3>Smart Contract Logic (Python Chaincode)</h3>
+                                <span class="badge badge-python">chaincode.py</span>
+                            </div>
+                            <p class="card-desc">The parametric trigger rules executed inside the Hyperledger Fabric container:</p>
+                            <div class="code-container">
+                                <pre><code class="language-python" id="chaincode-viewer-code"># Contract Trigger Segment
+def record_satellite_telemetry(self, policy_id: str, timestamp: str, 
+                              ndvi: float, ndwi: float, oracle_signature: str) -> dict:
+    # Check if NDWI drops below drought threshold for 14 consecutive days (3 cycles)
+    consecutive_drought_readings = 0
+    threshold_violation = False
+    
+    for r in reversed(policy["ndwi_readings"]):
+        if r["ndwi"] < -0.2:
+            consecutive_drought_readings += 1
+        else:
+            break
+        
+        if consecutive_drought_readings >= 3:
+            threshold_violation = True
+            break
+
+    if threshold_violation:
+        policy["status"] = "TRIGGERED"
+        self._execute_telebirr_payout(policy)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: Satellite Weather Oracle -->
+                <section class="tab-panel" id="tab-satellite">
+                    <div class="panel-header">
+                        <h2>Gibe-Agent: Sentinel-2 Satellite Oracle</h2>
+                        <p>Simulate hyper-local satellite weather tracking. If the Water Index (NDWI) falls below -0.2, the Oracle fires a trigger to the Ledger.</p>
+                    </div>
+                    <div class="panel-grid-three">
+                        <!-- Map Visualizer -->
+                        <div class="glass-card satellite-map-card">
+                            <h3>Copernicus Sentinel-2 Imagery Mock</h3>
+                            <div class="satellite-viewport">
+                                <div class="sat-overlay-target" id="sat-target-circle"></div>
+                                <div class="grid-crosshairs"></div>
+                                <div class="sat-meta-overlay">
+                                    <div class="meta-row"><strong>Target GPS:</strong> <span id="sat-gps-coords">8.2435° N, 37.8921° E</span></div>
+                                    <div class="meta-row"><strong>Band:</strong> B8A (865nm) & B11 (1610nm)</div>
+                                    <div class="meta-row"><strong>Cloud Cover:</strong> 1.2%</div>
+                                    <div class="meta-row"><strong>Status:</strong> Tracking (Re-visit 5 Days)</div>
+                                </div>
+                                <div class="map-mockup-graphic" id="sat-map-graphic">
+                                    <!-- A representation of crop land -->
+                                </div>
+                            </div>
+                            <div class="map-controls">
+                                <button class="btn btn-secondary" onclick="simulateWeatherSeason('normal')">
+                                    <i class="fa-solid fa-cloud-sun-rain"></i> Normal Weather Season
+                                </button>
+                                <button class="btn btn-danger" onclick="simulateWeatherSeason('drought')">
+                                    <i class="fa-solid fa-temperature-arrow-up"></i> Simulate Severe Drought (-0.2 NDWI)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Data Chart -->
+                        <div class="glass-card satellite-chart-card">
+                            <h3>NDVI & NDWI Index Tracker</h3>
+                            <p class="card-desc">Normalized Difference Water Index (NDWI) tracks leaf moisture. Below -0.2 triggers payouts.</p>
+                            <div class="chart-canvas-container">
+                                <canvas id="satelliteChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Oracle Logs -->
+                        <div class="glass-card satellite-logs-card">
+                            <h3>Gibe-Agent Oracle API Engine</h3>
+                            <div class="terminal-box">
+                                <div class="terminal-header">
+                                    <span>gibe-agent-daemon.log</span>
+                                    <div class="terminal-dots"><span></span><span></span><span></span></div>
+                                </div>
+                                <div class="terminal-content" id="satellite-terminal-logs">
+                                    <div class="log-item">[INFO] Satellite monitoring active. Awaiting policy ledger hooks.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: Settlement (Telebirr) -->
+                <section class="tab-panel" id="tab-settlement">
+                    <div class="panel-header">
+                        <h2>Instant Settlement: Automated Payout Gateway</h2>
+                        <p>Once the oracle triggers the contract, payouts are disbursed instantly via Telebirr or M-Pesa. No claim forms required.</p>
+                    </div>
+                    <div class="panel-grid-split">
+                        <!-- Left Wallet Simulator -->
+                        <div class="glass-card wallet-card-outer">
+                            <h3>Farmer Mobile Wallet Simulator</h3>
+                            <div class="phone-wrapper">
+                                <div class="phone-bezel">
+                                    <div class="phone-screen">
+                                        <!-- Notification Bubble -->
+                                        <div class="phone-notification" id="phone-sms-alert">
+                                            <div class="notif-header">
+                                                <i class="fa-solid fa-comment-sms"></i>
+                                                <span>Telebirr (822)</span>
+                                                <span class="notif-time">Just Now</span>
+                                            </div>
+                                            <div class="notif-body" id="notif-sms-text">
+                                                "Selam Abebe, satellites recorded dry conditions in your field. 8,500 ETB payout is sent to your wallet."
+                                            </div>
+                                        </div>
+
+                                        <!-- Telebirr App Shell -->
+                                        <div class="telebirr-app">
+                                            <div class="telebirr-header">
+                                                <div class="telebirr-logo">telebirr</div>
+                                                <i class="fa-solid fa-user-circle"></i>
+                                            </div>
+                                            <div class="telebirr-wallet-section">
+                                                <span class="wallet-label">Total Balance (ETB)</span>
+                                                <span class="wallet-amount" id="telebirr-wallet-bal">1,240.50</span>
+                                            </div>
+                                            <div class="telebirr-actions-grid">
+                                                <div class="action-btn"><i class="fa-solid fa-money-bill-transfer"></i><span>Transfer</span></div>
+                                                <div class="action-btn"><i class="fa-solid fa-qrcode"></i><span>Scan Pay</span></div>
+                                                <div class="action-btn"><i class="fa-solid fa-mobile-screen"></i><span>Airtime</span></div>
+                                                <div class="action-btn"><i class="fa-solid fa-landmark"></i><span>Micro Loan</span></div>
+                                            </div>
+                                            <div class="telebirr-recent-transactions">
+                                                <h4>Recent Transactions</h4>
+                                                <div class="tx-list" id="telebirr-tx-list">
+                                                    <div class="tx-item">
+                                                        <div class="tx-icon"><i class="fa-solid fa-shopping-cart"></i></div>
+                                                        <div class="tx-info">
+                                                            <span class="tx-name">Fertilizer Purchase</span>
+                                                            <span class="tx-time">2026-02-12</span>
+                                                        </div>
+                                                        <div class="tx-amount negative">-450.00 ETB</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right API Call Logger -->
+                        <div class="glass-card settlement-api-card">
+                            <h3>Telebirr H5 SDK Payout API Engine</h3>
+                            <p class="card-desc">Shows the JSON payload structured and sent to the Telebirr payment processor.</p>
+                            
+                            <div class="terminal-box">
+                                <div class="terminal-header">
+                                    <span>telebirr-api-integration.log</span>
+                                    <div class="terminal-dots"><span></span><span></span><span></span></div>
+                                </div>
+                                <div class="terminal-content" id="settlement-terminal-logs">
+                                    <div class="log-item">[INFO] Telebirr Settlement engine idle. Awaiting contract triggers.</div>
+                                </div>
+                            </div>
+
+                            <div class="api-payload-box">
+                                <h4>API Request JSON Body</h4>
+                                <pre><code class="language-json" id="telebirr-api-payload">{
+  "status": "IDLE"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: Proposal Documents -->
+                <section class="tab-panel" id="tab-proposal">
+                    <div class="panel-header">
+                        <h2>Regulatory Sandbox Proposal & Proclamation Reference</h2>
+                        <p>Details on the Startup Proclamation 1396/2025 submission context for Gibe-Sened.</p>
+                    </div>
+                    <div class="proposal-doc-body glass-card">
+                        <h3>Proposal Details</h3>
+                        <div class="doc-divider"></div>
+                        <div class="doc-section">
+                            <h4>Article 8.1 - Regulatory Sandbox Flexibilities</h4>
+                            <p>To implement "Zero-Paper, Zero-Touch" micro-insurance in Ethiopia, Gibe-Sened requires the following exceptions for a 36-month pilot:</p>
+                            <ul>
+                                <li><strong>Verbal Admissibility:</strong> Audio-contract files transcribed via AI and hashed on the private Hyperledger blockchain serve as legally binding "Proof of Contract" under civil code revisions.</li>
+                                <li><strong>Automated Parametric Indemnity:</strong> Payout triggers do not require physical claims adjusters. Sentinel-2 NDWI soil moisture calculations serve as direct proof of loss.</li>
+                                <li><strong>Tiered KYC:</strong> Voice-print biometrics verified against the Fayda registry serve as valid authorization for micro-payout transactions up to 20,000 ETB.</li>
+                            </ul>
+                        </div>
+                        <div class="doc-section">
+                            <h4>Ethiopia Digital Strategy 2030 Alignment</h4>
+                            <p>Direct support of financial inclusion aims (targeting the 85% informal agricultural population) and operationalizing national digital identity (Fayda) as a trust engine.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <span>Developer Sandbox Environment v1.0.0</span>
+            </div>
+            <div class="footer-right">
+                <span>© 2026 Gibe-Sened Sandbox</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Core App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
